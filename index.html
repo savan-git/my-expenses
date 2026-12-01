@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0f172a">
-<title>Personal & Official Finance Suite — V8.1</title>
+<title>Personal & Official Finance Suite — V8.6</title>
 <style>
   :root {
     --primary: #2563eb; --success: #16a34a; --danger: #dc2626; --warning: #d97706;
@@ -154,6 +154,10 @@
 @media(max-width:1450px){.analysis-v6 .an-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.analysis-v6 .an-kpi{min-height:110px}}
 @media(max-width:900px){.analysis-v6 .an-layout{grid-template-columns:175px minmax(0,1fr)}.analysis-v6 .an-midgrid{grid-template-columns:1fr}.analysis-v6 .an-totals{grid-template-columns:repeat(3,minmax(0,1fr))}.analysis-v6 .an-totals>div:nth-child(3){border-right:0}}
 @media(max-width:760px){.analysis-v6 .an-layout{display:block}.analysis-v6 .an-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-v6 .an-sidebar{position:static}.analysis-v6 .an-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-v6 .an-totals>div:nth-child(2n){border-right:0}.analysis-v6 .an-catgrid{grid-template-columns:20px minmax(70px,.8fr) minmax(45px,1fr) minmax(80px,auto);gap:5px}}
+  .ms-bulk-controls{display:flex;gap:6px;padding:5px 3px;border-bottom:1px solid #cbd5e1;margin-bottom:4px}
+  .ms-bulk-controls button{width:auto;flex:1;padding:6px 8px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer}
+  #officialClaimCounts .kpi-box{background:#f8fafc;border-color:#cbd5e1}
+  #tab-official details>summary{list-style-position:inside}
 </style>
 </head>
 <body>
@@ -193,7 +197,7 @@
   // Firebase Realtime Database Rules MUST still restrict access to
   // these two approved UIDs; client-side checks alone are NOT security.
   // ================================================================
-  const FIREBASE_WEB_API_KEY = 'AIzaSyCnQl-OwbT0znszc-QXk7QhuiMSH80wejE';
+ const FIREBASE_WEB_API_KEY = 'AIzaSyCnQl-OwbT0znszc-QXk7QhuiMSH80wejE';
   const SAVAN_FIREBASE_UID   = 'eIyDhvty6WhmN4teXdZVJLP5r9z1';
   const KOMAL_FIREBASE_UID   = 'GevCwId4whQ7KybgxmGwXytmPt73';
   // ================================================================
@@ -319,7 +323,7 @@
     pendingOpeningMigration=null;
     if(localDirty){
       // Legacy unsynced local entries must never be silently overwritten or uploaded.
-      const recovery={expenses,projections,customAccounts,accountRenames,creditStatements,historicalTourCosts,backedUpAt:new Date().toISOString()};
+      const recovery={expenses,projections,customAccounts,accountRenames,creditStatements,historicalTourCosts,claimSubmissions,backedUpAt:new Date().toISOString()};
       const blob=new Blob([JSON.stringify(recovery,null,2)],{type:'application/json'});
       const objUrl=URL.createObjectURL(blob);
       const download=document.createElement('a');
@@ -527,7 +531,7 @@
         <div class="an-kpis" id="dashKpis" aria-label="Click any financial metric to see its transactions"></div>
         <div class="an-midgrid">
           <section class="card an-topcats"><div class="an-paneltitle"><h3>📊 Top Spending Categories</h3><span id="anCategoryCount" class="an-count"></span></div><p class="an-caption">All spending categories. Select multiple rows to combine their transactions.</p><div class="an-listhead an-catgrid"><span>✓</span><span>Category</span><span>Distribution</span><span class="num">Amount / Share</span></div><div id="anTopCats" class="an-scroll-list"></div></section>
-          <section class="card an-inflows"><div class="an-paneltitle"><h3>💰 Cash Recoveries &amp; Other Inflows</h3><span id="anInflowCount" class="an-count"></span></div><p class="an-caption">Reimbursements, dividends, interest and other receipts. Official incentives stay in Salary &amp; Incentive Income.</p><div class="an-listhead an-inflowgrid"><span>✓</span><span>Inflow group</span><span class="num">Amount</span></div><div id="anInflowsList" class="an-scroll-list"></div><p class="an-note">Official reimbursements above tour expenses contribute the surplus to Savings, but are not additional cash receipts.</p></section>
+          <section class="card an-inflows"><div class="an-paneltitle"><h3>💰 Cash Recoveries &amp; Other Inflows</h3><span id="anInflowCount" class="an-count"></span></div><p class="an-caption">Reimbursements, dividends, interest and investment proceeds. Capital returned from investments is shown separately from earned income. Official incentives remain in Salary.</p><div class="an-listhead an-inflowgrid"><span>✓</span><span>Inflow group</span><span class="num">Amount</span></div><div id="anInflowsList" class="an-scroll-list"></div><p class="an-note">Investment proceeds are cash received, not automatically investment profit or new Savings. Official reimbursement surplus contributes to Savings without creating another receipt.</p></section>
         </div>
         <section class="card an-drill" id="drillBox"><div class="an-drillhead"><div><h3>🧾 Transaction Drill-Down</h3><p class="an-caption" id="drillTitle">Select a KPI, category or inflow group to inspect the matching transactions.</p></div><button type="button" class="btn-sm btn-secondary" onclick="clearDrill();renderAnalysis()">✕ Clear Selection</button></div>
           <div id="anSelectedTotals" class="an-totals"></div>
@@ -542,16 +546,21 @@
   <div id="tab-official" class="tab-content">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0;">Official Expenses & Claims · V8.4</h3>
+        <h3 style="margin:0;">Official Expenses & Claims · V8.6</h3>
         <button type="button" class="btn-sm btn-secondary" onclick="resetOfficialFilters()">Reset All</button>
       </div>
       <div class="form-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:12px;">
         <div class="ms-wrap"><label>Months</label><button type="button" id="btn_off_month" class="ms-btn" onclick="toggleMsMenu('menu_off_month', event)"><span>All Months</span><span>▾</span></button><div id="menu_off_month" class="ms-menu" onclick="event.stopPropagation()"></div></div>
         <div class="ms-wrap"><label>Accounts</label><button type="button" id="btn_off_acc" class="ms-btn" onclick="toggleMsMenu('menu_off_acc', event)"><span>All Accounts</span><span>▾</span></button><div id="menu_off_acc" class="ms-menu" onclick="event.stopPropagation()"></div></div>
-        <div class="ms-wrap"><label>Claim Status</label><select id="off_status" style="padding:7px; font-size:0.84rem;" onchange="clearOffDrill(); renderOfficial();"><option value="All">All Tours</option><option value="Pending">Pending Claim</option><option value="Settled">Settled / Surplus</option></select></div>
+        <div class="ms-wrap"><label>Claim Status</label><select id="off_status" style="padding:7px; font-size:0.84rem;" onchange="clearOffDrill(); renderOfficial();"><option value="All">All Tours</option><option value="Pending">All Pending Claims</option><option value="NotSubmitted">Pending — Yet to Enter</option><option value="Submitted">Pending — In Approval</option><option value="Settled">Settled / Surplus</option></select></div>
       </div>
-      <div class="card" style="padding:12px;background:#f8fafc;border:1px solid #bfdbfe;">
-        <h4 style="color:#1e40af;margin:0 0 6px;">Historical Tour Costs (not recorded in CSV)</h4>
+      <div class="kpi-grid" id="officialSummary"></div><div class="kpi-grid" id="officialClaimCounts" aria-live="polite"></div><p class="an-caption" id="officialMatchNote" style="margin:0 0 12px">Tour names must match their expense sub-categories. Income tagged Incentive is excluded from claims.</p>
+      <div class="grid-2">
+        <div><h4 style="color:var(--primary);">Tour-Wise Claim Tracker (Tap to inspect)</h4><div class="table-wrap"><table><thead><tr><th title="Mark pending tour as submitted for reimbursement approval">In approval ✓</th><th>Tour / Sub-Cat</th><th class="num">Spent</th><th class="num">Recd</th><th class="num">Pending</th><th class="num">Surplus</th></tr></thead><tbody id="officialTourTable"></tbody></table></div><div style="font-size:11px;color:var(--muted);margin-top:6px;">Tick the checkbox after entering a pending claim into your reimbursement approval system. Unticked = not yet entered. The totals follow the claim-status filter. * Historical costs are matching adjustments only.</div></div>
+        <div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px"><h4 style="color:var(--success);margin:0">Reimbursements Received (dated receipts)</h4><input type="search" id="officialReceiptSearch" placeholder="Search tour, date, account…" aria-label="Search reimbursement receipts" style="max-width:230px;font-size:13px;padding:7px" oninput="renderOfficial()"></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Month</th><th>Sub-Cat</th><th>Account</th><th class="num">Amount</th></tr></thead><tbody id="officialIncBody"></tbody></table></div></div>
+      </div>
+      <details class="card" style="padding:12px;background:#f8fafc;border:1px solid #bfdbfe;">
+        <summary style="cursor:pointer;color:#1e40af;font-weight:700">⚙️ Historical Tour Costs (rarely used — expand to manage)</summary>
         <p style="font-size:12px;color:#475569;margin:0 0 9px;">Record known costs from before your CSV period here. These are <strong>matching adjustments only</strong>; they do not create expense transactions or change bank/card balances. Stored privately in Firebase and visible on both devices. Never enter a cost already included in transaction data.</p>
         <form id="historicalTourForm" class="form-grid" style="align-items:end;grid-template-columns:minmax(140px,2fr) minmax(110px,1fr) auto;">
           <div class="form-group"><label>Exact Tour / Sub-Category</label><input id="historicalTourName" type="text" maxlength="120" required placeholder="e.g. Mum-Mar-Tour"></div>
@@ -559,12 +568,7 @@
           <button type="submit" class="btn btn-primary" style="min-width:96px;flex:0;padding:10px">Save</button>
         </form>
         <div id="historicalTourList" style="font-size:12px;margin-top:10px;"></div>
-      </div>
-      <div class="kpi-grid" id="officialSummary"></div><p class="an-caption" id="officialMatchNote" style="margin:0 0 12px">Tour names must match their expense sub-categories. Income tagged Incentive is excluded from claims.</p>
-      <div class="grid-2">
-        <div><h4 style="color:var(--primary);">Tour-Wise Claim Tracker (Tap to inspect)</h4><div class="table-wrap"><table><thead><tr><th>Tour / Sub-Cat</th><th class="num">Spent</th><th class="num">Recd</th><th class="num">Pending</th><th class="num">Surplus</th></tr></thead><tbody id="officialTourTable"></tbody></table></div><div style="font-size:11px;color:var(--muted);margin-top:6px;">Totals follow the selected claim-status filter. * Historical tour costs are included for matching only, not in bank balances or the Official Spend KPI.</div></div>
-        <div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px"><h4 style="color:var(--success);margin:0">Reimbursements Received (dated receipts)</h4><input type="search" id="officialReceiptSearch" placeholder="Search tour, date, account…" aria-label="Search reimbursement receipts" style="max-width:230px;font-size:13px;padding:7px" oninput="renderOfficial()"></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Month</th><th>Sub-Cat</th><th>Account</th><th class="num">Amount</th></tr></thead><tbody id="officialIncBody"></tbody></table></div></div>
-      </div>
+      </details>
       <div id="offDrillBox" style="display:none; margin-top:16px; border-top:2px solid var(--border); padding-top:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <h4 id="offDrillTitle" style="margin:0; color:var(--primary);">Tour Breakdown</h4>
@@ -599,7 +603,7 @@
         <p style="font-size:.74rem;color:#991b1b;margin:8px 0 0;">Cloud connection required. Close the tracker on other devices while replacing data. A replacement is NOT an append/import.</p>
       </div>
       <div id="masterSummary" style="font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:8px;"></div>
-      <div class="table-wrap"><table><thead><tr><th>Sr.No.</th><th>Date</th><th>Month</th><th>Type</th><th>Category</th><th>Sub-Category</th><th>Account</th><th class="num">Amount</th><th>Remarks</th><th style="min-width:158px;width:180px;">Added By / When</th></tr></thead><tbody id="masterTableBody"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Sr.No.</th><th class="sortable" onclick="setMasterSort('date')">Date ⇅</th><th class="sortable" onclick="setMasterSort('month')">Month ⇅</th><th class="sortable" onclick="setMasterSort('type')">Type ⇅</th><th class="sortable" onclick="setMasterSort('category')">Category ⇅</th><th class="sortable" onclick="setMasterSort('subCategory')">Sub-Category ⇅</th><th class="sortable" onclick="setMasterSort('account')">Account ⇅</th><th class="num sortable" onclick="setMasterSort('amount')">Amount ⇅</th><th class="sortable" onclick="setMasterSort('remarks')">Remarks ⇅</th><th style="min-width:158px;width:180px;" class="sortable" onclick="setMasterSort('addedAt')">Added By / When ⇅</th></tr></thead><tbody id="masterTableBody"></tbody></table></div>
     </div>
   </div>
 </div>
@@ -874,7 +878,33 @@
     return out;
   }
   historicalTourCosts=sanitizeHistoricalTourCosts(historicalTourCosts);
-  const copyState = () => ({expenses: structuredClone(expenses),projections: structuredClone(projections),customAccounts: structuredClone(customAccounts),accountRenames: structuredClone(accountRenames),creditStatements: structuredClone(creditStatements),historicalTourCosts:structuredClone(historicalTourCosts),bulkEpoch: cloudBulkEpoch});
+  // Claim approval status is metadata: it must not modify expense records or balances.
+  let claimSubmissions={};
+  try{claimSubmissions=JSON.parse(localStorage.getItem('offline_claim_submissions_v1')||'{}')||{};}catch(_){claimSubmissions={};}
+  function sanitizeClaimSubmissions(raw){
+    const out={};
+    if(!raw||typeof raw!=='object'||Array.isArray(raw))return out;
+    for(const [key,value] of Object.entries(raw)){
+      if(!value||typeof value!=='object'||!value.submitted)continue;
+      const name=String(value.name||'').trim().slice(0,120);
+      if(!name)continue;
+      const safe=historicalTourStorageKey(name);
+      out[safe]={name,submitted:true,changedAt:String(value.changedAt||''),changedBy:String(value.changedBy||'')};
+    }
+    return out;
+  }
+  claimSubmissions=sanitizeClaimSubmissions(claimSubmissions);
+  function isClaimSubmitted(name){return !!claimSubmissions[historicalTourStorageKey(name)]?.submitted;}
+  function markClaimSubmitted(name,submitted){
+    if(!cloudReady||localDirty||!navigator.onLine){alert('Wait for Firebase sync to finish before changing claim status.');renderOfficial();return;}
+    const key=historicalTourStorageKey(name);
+    if(!key)return;
+    if(submitted)claimSubmissions[key]={name,submitted:true,changedAt:new Date().toISOString(),changedBy:currentUser};
+    else delete claimSubmissions[key];
+    refreshAllAndSync();
+  }
+
+  const copyState = () => ({expenses: structuredClone(expenses),projections: structuredClone(projections),customAccounts: structuredClone(customAccounts),accountRenames: structuredClone(accountRenames),creditStatements: structuredClone(creditStatements),historicalTourCosts:structuredClone(historicalTourCosts),claimSubmissions:structuredClone(claimSubmissions),bulkEpoch: cloudBulkEpoch});
   function saveLocal() {
     localStorage.setItem('offline_expenses_v2', JSON.stringify(expenses));
     localStorage.setItem('offline_projections', JSON.stringify(projections));
@@ -882,11 +912,12 @@
     localStorage.setItem('offline_account_renames_v1', JSON.stringify(accountRenames));
     localStorage.setItem('offline_credit_statements_v1', JSON.stringify(creditStatements));
     localStorage.setItem('offline_historical_tour_costs_v1',JSON.stringify(historicalTourCosts));
+    localStorage.setItem('offline_claim_submissions_v1',JSON.stringify(claimSubmissions));
   }
   function normalizeCloud(raw) {
     const d = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
     return {...d, expenses:Array.isArray(d.expenses)?d.expenses:[],
-      projections:Array.isArray(d.projections)?d.projections:[], customAccounts:sanitizeCustomAccounts(d.customAccounts),creditStatements:Array.isArray(d.creditStatements)?d.creditStatements.filter(b=>b&&typeof b==='object'&&typeof b.id==='string'):[],accountRenames:(d.accountRenames && typeof d.accountRenames==='object' && !Array.isArray(d.accountRenames))?d.accountRenames:{},historicalTourCosts:sanitizeHistoricalTourCosts(d.historicalTourCosts)};
+      projections:Array.isArray(d.projections)?d.projections:[], customAccounts:sanitizeCustomAccounts(d.customAccounts),creditStatements:Array.isArray(d.creditStatements)?d.creditStatements.filter(b=>b&&typeof b==='object'&&typeof b.id==='string'):[],accountRenames:(d.accountRenames && typeof d.accountRenames==='object' && !Array.isArray(d.accountRenames))?d.accountRenames:{},historicalTourCosts:sanitizeHistoricalTourCosts(d.historicalTourCosts),claimSubmissions:sanitizeClaimSubmissions(d.claimSubmissions)};
   }
   // Array multiset delta preserves remote additions while supporting local edits/deletes.
   function mergeExpenseLists(baseline, local, remote) {
@@ -941,6 +972,16 @@
       else mergedCosts[key]=localCosts[key];
     }
     merged.historicalTourCosts=sanitizeHistoricalTourCosts(mergedCosts);
+    // Three-way merge independent tour approval metadata without replacing other users' edits.
+    const baseMarks=sanitizeClaimSubmissions(base.claimSubmissions);
+    const localMarks=sanitizeClaimSubmissions(local.claimSubmissions);
+    const mergedMarks={...sanitizeClaimSubmissions(remote.claimSubmissions)};
+    for(const key of new Set([...Object.keys(baseMarks),...Object.keys(localMarks)])){
+      if(JSON.stringify(localMarks[key])===JSON.stringify(baseMarks[key]))continue;
+      if(!Object.hasOwn(localMarks,key))delete mergedMarks[key];
+      else mergedMarks[key]=localMarks[key];
+    }
+    merged.claimSubmissions=sanitizeClaimSubmissions(mergedMarks);
     merged.expenses=normalizeAccountReferences(merged.expenses,merged.accountRenames);
     merged.updatedAt = Date.now();
     return merged;
@@ -955,6 +996,7 @@
     }
     cloudBulkEpoch=d.bulkEpoch||'';
     historicalTourCosts=sanitizeHistoricalTourCosts(d.historicalTourCosts);
+    claimSubmissions=sanitizeClaimSubmissions(d.claimSubmissions);
     expenses=normalizeAccountReferences(d.expenses,d.accountRenames);projections=d.projections;accountRenames=d.accountRenames;creditStatements=d.creditStatements.map(b=>({...b,card:resolvedAccount(b.card,d.accountRenames)}));customAccounts=sanitizeCustomAccounts(d.customAccounts.map(a=>({...a,name:resolvedAccount(a.name,d.accountRenames)})));
     lastCloudSnapshot = copyState();
     localStorage.setItem(SNAP_KEY,JSON.stringify(lastCloudSnapshot));
@@ -1016,6 +1058,13 @@
               if(JSON.stringify(oldCosts[key])===JSON.stringify(laterCosts[key]))continue;
               if(!Object.hasOwn(laterCosts,key))delete historicalTourCosts[key];
               else historicalTourCosts[key]=laterCosts[key];
+            }
+            const oldMarks=sanitizeClaimSubmissions(localBeforeWrite.claimSubmissions);
+            const laterMarks=sanitizeClaimSubmissions(laterLocal.claimSubmissions);
+            for(const key of new Set([...Object.keys(oldMarks),...Object.keys(laterMarks)])){
+              if(JSON.stringify(oldMarks[key])===JSON.stringify(laterMarks[key]))continue;
+              if(!Object.hasOwn(laterMarks,key))delete claimSubmissions[key];
+              else claimSubmissions[key]=laterMarks[key];
             }
             expenses=normalizeAccountReferences(expenses);
             localDirty=true;localStorage.setItem(DIRTY_KEY,'1');saveLocal();renderAllNoPush();
@@ -1425,6 +1474,9 @@
       ? tag('div', 'class="ms-search"', tag('input', 'type="text" placeholder="' + (key === 'an_cat' ? 'Search categories...' : 'Search sub-category...') + '" value="' + prevSearch.replace(/"/g, '&quot;') + '" onkeyup="filterMsOptions(this)"'))
       : '';
 
+    const bulkControls = key === 'an_cat'
+      ? '<div class="ms-bulk-controls"><button type="button" onclick="setAnalysisCategoryFilterAll(true)">✓ Select All</button><button type="button" onclick="setAnalysisCategoryFilterAll(false)">Clear</button></div>'
+      : '';
     const optsHtml = options.map(opt => {
       const checked = set.has(opt) ? 'checked' : '';
       const safeAttr = opt.replace(/"/g, '&quot;');
@@ -1432,9 +1484,16 @@
       const inp = tag('input', 'type="checkbox" ' + checked + ' data-k="' + key + '" data-v="' + safeAttr + '" data-s="' + scope + '" onchange="toggleMsOption(this.dataset.k, this.dataset.v, this.dataset.s)"');
       return tag('label', 'class="ms-opt"' + hidden, inp + tag('span','',opt));
     }).join('');
-    menu.innerHTML = searchBox + optsHtml;
+    menu.innerHTML = searchBox + bulkControls + optsHtml;
   }
 
+  // Select All explicitly selects every category; Clear restores the default all-category view.
+  // The existing empty selection means no restriction (All Categories).
+  function setAnalysisCategoryFilterAll(selectAll){
+    msState.an_cat.clear();
+    if(selectAll) expenses.map(anLabel).forEach(c=>msState.an_cat.add(c));
+    clearDrill();renderAnalysis();
+  }
   // V8: analysis selection is entirely local UI state; no Firebase writes.
   const selectedKpiTiles = new Set();
   const selectedInflowGroups = new Set();
@@ -1543,7 +1602,7 @@
     if(/interest/.test(combined))return 'Interest';
     if(/cash\s?back|cashback/.test(combined))return 'Cashback';
     if(/refund|reimburse|return/.test(combined))return 'Refunds / Recoveries';
-    if(c==='investment')return 'Investment redemption';
+    if(c==='investment'||(/\binvestment\b/i.test(combined)&&/(other income|investment|investments|redemption|sale proceeds)/.test(c)))return 'Investment proceeds (not earnings)';
     return 'Other receipts';
   }
   function anGetFiltered(){
@@ -1735,6 +1794,14 @@
         const g=tourMap.get(key);g.spent+=cost.amount;g.historical=(g.historical||0)+cost.amount;
       });
     }
+    const pendingGroups=[...tourMap.values()].filter(g=>g.spent-g.recd>0.01);
+    const submittedGroups=pendingGroups.filter(g=>isClaimSubmitted(g.name));
+    const entryGroups=pendingGroups.filter(g=>!isClaimSubmitted(g.name));
+    const groupAmount=groups=>groups.reduce((sum,g)=>sum+Math.max(0,g.spent-g.recd),0);
+    document.getElementById('officialClaimCounts').innerHTML=
+      tag('div','class="kpi-box"',tag('small','','Total Pending Tours')+tag('div','class="val"',pendingGroups.length+' · '+anMoney(groupAmount(pendingGroups))))+
+      tag('div','class="kpi-box"',tag('small','','In Approval (submitted ✓)')+tag('div','class="val text-green"',submittedGroups.length+' · '+anMoney(groupAmount(submittedGroups))))+
+      tag('div','class="kpi-box"',tag('small','','Yet To Enter (unchecked)')+tag('div','class="val text-red"',entryGroups.length+' · '+anMoney(groupAmount(entryGroups))));
     const pendingTotal=[...tourMap.values()].reduce((n,g)=>n+Math.max(0,g.spent-g.recd),0);
     const surplusTotal=[...tourMap.values()].reduce((n,g)=>n+(g.spent>0?Math.max(0,g.recd-g.spent):0),0);
     const unmatched=[...tourMap.values()].filter(g=>g.spent<=0&&g.recd>0);
@@ -1746,19 +1813,26 @@
       tag('div','class="kpi-box"',tag('small','','Matched Surplus')+tag('div','class="val text-green"',anMoney(surplusTotal)))+
       tag('div','class="kpi-box"',tag('small','','No matching expense in filter')+tag('div','class="val"',anMoney(unmatchedTotal)));
     document.getElementById('officialMatchNote').textContent=unmatched.length?
-      'V8.1: '+unmatched.length+' reimbursement group(s) have no matching tour expense in the selected filters ('+unmatched.map(g=>g.name).slice(0,6).join(', ')+(unmatched.length>6?'…':'')+'). They remain visible, but are not treated as savings without matched costs. Official incentives are excluded.':
+      'Unmatched: '+unmatched.length+' reimbursement group(s) have no matching tour expense in the selected filters ('+unmatched.map(g=>g.name).slice(0,6).join(', ')+(unmatched.length>6?'…':'')+'). They remain visible, but are not treated as savings without matched costs. Official incentives are excluded.':
       'Official incentives are excluded from reimbursements. Historical matching costs only apply in the all-month/all-account view, and never affect cash/card balances. Narrow filters can hide otherwise matching costs.';
     const statusFilter=document.getElementById('off_status')?.value||'All';
     const tourEntries=[...tourMap.entries()].filter(([_,g])=>{
       const pend=Math.max(0,g.spent-g.recd);
       if(statusFilter==='Pending')return pend>0.01;
+      if(statusFilter==='Submitted')return pend>0.01&&isClaimSubmitted(g.name);
+      if(statusFilter==='NotSubmitted')return pend>0.01&&!isClaimSubmitted(g.name);
       if(statusFilter==='Settled')return pend<=0.01;
       return true;
     }).sort((a,b)=>Math.max(0,b[1].spent-b[1].recd)-Math.max(0,a[1].spent-a[1].recd));
     document.getElementById('officialTourTable').innerHTML=tourEntries.map(([key,g])=>{
       const pending=Math.max(0,g.spent-g.recd), surplus=g.spent>0?Math.max(0,g.recd-g.spent):0;
+      const submitted=isClaimSubmitted(g.name);
+      const checkbox=pending>0.01
+        ? '<input type="checkbox" aria-label="Submitted for approval: '+anEsc(g.name)+'" title="Tick when the tour claim is entered for reimbursement approval" data-tour="'+anEsc(g.name)+'" '+(submitted?'checked':'')+' onclick="event.stopPropagation()" onchange="markClaimSubmitted(this.dataset.tour,this.checked)" style="width:17px;height:17px;accent-color:#2563eb">'
+        : '<span title="No pending amount" style="color:#94a3b8">—</span>';
       const selected=anLower(selectedOffTour)===key;
       return tag('tr','class="drill-row '+(selected?'selected':'')+'" data-t="'+safeHtml(g.name)+'" onclick="selectOffTour(this.dataset.t)"',
+        tag('td','',checkbox)+
         tag('td','',safeHtml(g.name)+(g.spent<=0&&g.recd>0?' <small title="No matching expense in filter">⚠ No cost</small>':''))+
         tag('td','class="num"',anMoney(g.spent))+
         tag('td','class="num text-green"',anMoney(g.recd))+
@@ -1778,7 +1852,7 @@
       },{spent:0,recd:0,pending:0,surplus:0,historical:0});
       const tip=totals.historical>0?' title="Includes historical costs used for matching; recorded spend KPI excludes them."':'';
       return tag('tr','class="grand-total"',
-        tag('td','', 'Total ('+tourEntries.length+' shown)'+(totals.historical>0?' *':''))+
+        tag('td','', '—')+tag('td','', 'Total ('+tourEntries.length+' shown)'+(totals.historical>0?' *':''))+
         tag('td','class="num"'+tip,anMoney(totals.spent))+
         tag('td','class="num text-green"',anMoney(totals.recd))+
         tag('td','class="num text-red"',anMoney(totals.pending))+
@@ -1847,12 +1921,32 @@
       return true;
     });
   }
+  let masterSortKey='date', masterSortAscending=false;
+  function setMasterSort(key){
+    if(masterSortKey===key)masterSortAscending=!masterSortAscending;
+    else {masterSortKey=key;masterSortAscending=key==='amount'?false:true;}
+    renderMasterTable();
+  }
+  function sortedMasterData(){
+    const key=masterSortKey;
+    return [...getFilteredMasterData()].sort((a,b)=>{
+      let av=a[key]??'',bv=b[key]??'';
+      if(key==='amount') {av=Number(av)||0;bv=Number(bv)||0;}
+      else if(key==='month') {av=monthNames.indexOf(av);bv=monthNames.indexOf(bv);}
+      else if(key==='addedAt') {
+        const toSort=v=>{const m=String(v).match(/^(\d{2})-(\d{2})-(\d{4}) (\d{2}):(\d{2})$/);return m?`${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}`:String(v);};
+        av=toSort(av);bv=toSort(bv);
+      }
+      const cmp=typeof av==='number'?(av-bv):String(av).localeCompare(String(bv),undefined,{numeric:true,sensitivity:'base'});
+      return masterSortAscending?cmp:-cmp;
+    });
+  }
   function renderMasterTable() {
     const accounts = ['All', ...allAccountNames()];
     const accSel = document.getElementById('masterAccountFilter');
     const curAcc = accSel.value;
     accSel.innerHTML = accounts.map(v => tag('option', 'value="' + v + '"' + (v===curAcc?' selected':''), v)).join('');
-    const list = getFilteredMasterData();
+    const list = sortedMasterData();
     document.getElementById('masterSummary').textContent = 'Filtered Records: ' + list.length + ' of ' + expenses.length;
     document.getElementById('masterTableBody').innerHTML = list.map((item, idx) =>
       tag('tr', '', tag('td','',idx + 1) + tag('td','',formatDDMMYYYY(item.date)) + tag('td','',item.month) + tag('td','',item.type) +
@@ -1861,7 +1955,7 @@
     ).join('');
   }
   function downloadXlsx() {
-    const list = getFilteredMasterData();
+    const list = sortedMasterData();
     if (list.length === 0) { alert('No records in selected filter to export.'); return; }
     const tagVal = (document.getElementById('masterPeriodValue')?.value || 'All').replace(/[^a-zA-Z0-9-]/g, '_');
     const headers = ['Sr.No.', 'Date', 'Month', 'Type', 'Category', 'Sub-Category', 'Account', 'Amount', 'Remarks', 'Added By / When'];
