@@ -158,6 +158,61 @@
   .ms-bulk-controls button{width:auto;flex:1;padding:6px 8px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer}
   #officialClaimCounts .kpi-box{background:#f8fafc;border-color:#cbd5e1}
   #tab-official details>summary{list-style-position:inside}
+
+/* V9 visual refinement: keeps the existing analysis and bottom navigation. */
+:root{--v9-blue:#2563eb;--v9-soft:#eff6ff}
+.card{box-shadow:0 3px 14px rgba(15,23,42,.045);border-color:#d8e2ee}
+.card h3{letter-spacing:-.015em}
+.mini-card{min-width:148px;position:relative;background:linear-gradient(155deg,#fff,#f8fbff);border-color:#d4e0ee}
+.mini-card strong{display:block;font-variant-numeric:tabular-nums;font-size:1rem;margin-top:4px}
+.mini-card small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.v9-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 12px}
+.v9-panel{padding:13px;background:linear-gradient(120deg,#f8fbff,#eff6ff);border:1px solid #bfdbfe;border-radius:12px;margin:12px 0}
+.v9-chip{font-size:.75rem;background:#e0e7ff;color:#1e40af;border:1px solid #c7d2fe;border-radius:15px;padding:4px 9px}
+.v9-action{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:5px 8px;cursor:pointer;color:#1d4ed8;font-weight:700;margin-left:5px}
+.v9-transfer-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.v9-transfer-summary>div{padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:white;font-size:.79rem}
+.v9-transfer-summary strong{display:block;font-size:1rem;margin-top:3px}
+.v9-dragging{opacity:.5}
+.v9-order-line{display:flex;align-items:center;gap:8px;padding:7px 9px;border-bottom:1px solid #e2e8f0}
+.v9-order-line button{flex:none}
+.v9-twin{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v9-small{font-size:.75rem;color:#64748b;line-height:1.45}
+#tab-official #officialSummary .kpi-box,#tab-official #officialClaimCounts .kpi-box{padding:9px 12px}
+#tab-official #officialSummary .val,#tab-official #officialClaimCounts .val{font-size:.96rem}
+#tab-official #officialSummary,#tab-official #officialClaimCounts{margin-bottom:8px}
+#tab-official #officialSummary{grid-template-columns:repeat(5,minmax(0,1fr))}
+#tab-official #officialClaimCounts{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){#tab-official #officialSummary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.v9-twin,.v9-transfer-summary{grid-template-columns:1fr}#tab-official #officialSummary,#tab-official #officialClaimCounts{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-card{min-width:135px}}
+
+/* V10.0: compact modern daily workspace, persistent entry modes, balance verification */
+.v10-entry-card{border:1px solid #cbdcf4;background:linear-gradient(145deg,#fff,#f8fbff);box-shadow:0 5px 22px rgba(15,23,42,.05)}
+.v10-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.v10-head h3{margin:0;font-size:1.07rem}.v10-head small{color:#64748b}
+.v10-modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 14px}
+.v10-mode{border:1px solid #d4deeb;background:white;color:#334155;border-radius:10px;padding:12px 7px;cursor:pointer;font-weight:700;font-size:.86rem;transition:background .15s,border-color .15s}
+.v10-mode[aria-pressed="true"]{border:2px solid #2563eb;color:#1d4ed8;background:#eff6ff;box-shadow:0 2px 9px #93c5fd55;padding:11px 6px}
+.v10-mode:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.v10-hint{font-size:.75rem;color:#64748b;margin:9px 0 0;line-height:1.55}
+.v10-recon-result{padding:13px;border-radius:10px;border:1px solid #bfdbfe;background:#eff6ff;margin-top:12px}
+.v10-recon-result strong{font-size:1.2rem;display:block;margin:4px 0;font-variant-numeric:tabular-nums}
+.v10-recon-result.v10-mismatch{background:#fff1f2;border-color:#fecdd3}
+#tab-official #officialSummary{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#tab-official #officialClaimCounts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#tab-official #officialSummary .kpi-box,#tab-official #officialClaimCounts .kpi-box{padding:11px 12px}
+#tab-official #officialMatchNote{font-size:.68rem}
+@media(max-width:850px){#tab-official #officialSummary{grid-template-columns:repeat(3,minmax(0,1fr))}#tab-official #officialClaimCounts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.v10-modebar{grid-template-columns:repeat(2,minmax(0,1fr))}#tab-official #officialSummary,#tab-official #officialClaimCounts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.v10-recent{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.v10-recent button{background:#f8fafc;border:1px solid #dbeafe;color:#334155;border-radius:18px;padding:7px 11px;cursor:pointer;font-size:.75rem;text-align:left}
+.v10-recent button:hover{background:#eff6ff;border-color:#93c5fd}
+.v10-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.v10-summary>div{background:linear-gradient(150deg,#fff,#f8fbff);border:1px solid #dbeafe;padding:14px;border-radius:12px}
+.v10-summary small{display:block;color:#64748b;font-size:.72rem;font-weight:700;margin-bottom:6px}
+.v10-summary strong{font-size:1.22rem;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.v10-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.v10-summary strong{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -197,7 +252,7 @@
   // Firebase Realtime Database Rules MUST still restrict access to
   // these two approved UIDs; client-side checks alone are NOT security.
   // ================================================================
- const FIREBASE_WEB_API_KEY = 'AIzaSyCnQl-OwbT0znszc-QXk7QhuiMSH80wejE';
+  const FIREBASE_WEB_API_KEY = 'AIzaSyCnQl-OwbT0znszc-QXk7QhuiMSH80wejE';
   const SAVAN_FIREBASE_UID   = 'eIyDhvty6WhmN4teXdZVJLP5r9z1';
   const KOMAL_FIREBASE_UID   = 'GevCwId4whQ7KybgxmGwXytmPt73';
   // ================================================================
@@ -396,7 +451,7 @@
 <div class="container">
   <div class="top-bar">
     <div class="title-area">
-      <h1>Finance Suite</h1>
+      <h1>Finance Suite <span style="font-size:.68rem;color:#64748b">V9</span></h1>
       <div id="statusPill" class="status-pill">
         <span id="syncStatusText">⏳ Connecting</span>
         <button id="editDbBtn" class="edit-db-btn" title="Edit Firebase URL" onclick="toggleDbDrawer()" style="display:none;">⚙️</button>
@@ -417,23 +472,44 @@
   <div class="live-strip" id="liveBalanceStrip"></div>
 
   <div id="tab-data" class="tab-content active">
-    <div class="card">
+    <div class="card v10-entry-card">
+      <div class="v10-head"><div><h3>📝 New Transaction</h3><small>Switch modes anytime — no need to leave this screen</small></div><span class="status-pill">V10.0 Daily Entry</span></div>
+      <div class="v10-modebar" id="v10Modebar" role="group" aria-label="Transaction type">
+        <button type="button" class="v10-mode" data-mode="Expense" aria-pressed="true" onclick="v10SetMode('Expense')">🛍️ Expense</button>
+        <button type="button" class="v10-mode" data-mode="Income" aria-pressed="false" onclick="v10SetMode('Income')">💰 Income</button>
+        <button type="button" class="v10-mode" data-mode="Debt" aria-pressed="false" onclick="v10SetMode('Debt')">💳 Debt (Card)</button>
+        <button type="button" class="v10-mode" data-mode="Transfer" aria-pressed="false" onclick="v10SetMode('Transfer')">↔️ Transfer</button>
+      </div>
       <form id="expenseForm">
         <div class="form-grid">
           <div class="form-group"><label>Date *</label><input type="date" id="date" required></div>
           <div class="form-group"><label>Month</label><input type="text" id="month" readonly style="background:#f8fafc;"></div>
-          <div class="form-group"><label>Type *</label><select id="type" required><option value="Expense">Expense</option><option value="Income">Income</option><option value="Debt">Debt (Card)</option></select></div>
-          <div class="form-group"><label>Account *</label><select id="account" required><option value="Kotak - Savan">Kotak - Savan</option><option value="BOB - Savan">BOB - Savan</option><option value="ICICI">ICICI</option><option value="Cash">Cash</option><option value="Kotak Rupay">Kotak Rupay</option><option value="Komal Kotak">Komal Kotak</option><option value="HDFC Pixel">HDFC Pixel</option><option value="BOB - Komal">BOB - Komal</option><option value="SBI - Komal">SBI - Komal</option></select></div>
+          <div class="form-group" style="display:none"><label>Type *</label><select id="type" required><option value="Expense">Expense</option><option value="Income">Income</option><option value="Debt">Debt (Card)</option><option value="Transfer">Transfer / Card Payment</option></select></div>
+          <div class="form-group"><label>Account *</label><select id="account" required></select></div>
           <div class="form-group"><label>Category *</label><input type="text" id="category" list="catList" placeholder="Select or Type" required><datalist id="catList"><option value="Official"><option value="Groceries"><option value="Dining Out"><option value="Investment"><option value="Loan"><option value="Debt repay"><option value="Self transfer"><option value="Health"><option value="Shopping"><option value="Vacation"><option value="Personal Care"><option value="Recharge"><option value="Miscellaneous"><option value="Gyproc"><option value="Interest"><option value="Dividend"><option value="Cash Back"><option value="Salary"><option value="Other Income"><option value="Family Functions"></datalist></div>
-          <div class="form-group"><label>Sub-Category</label><input type="text" id="subCategory" placeholder="e.g. Petrol, RD"></div>
+          <div class="form-group"><label>Sub-Category</label><input type="text" id="subCategory" list="v9SubList" placeholder="e.g. Petrol, RD"><datalist id="v9SubList"></datalist></div>
           <div class="form-group"><label>Amount (₹) *</label><input type="number" id="amount" step="0.01" inputmode="decimal" placeholder="0.00" required></div>
-          <div class="form-group"><label>Remarks</label><input type="text" id="remarks" placeholder="Optional note"></div>
+          <div class="form-group"><label>Remarks</label><input type="text" id="remarks" list="v9RemarksList" placeholder="Search past remarks or type new"><datalist id="v9RemarksList"></datalist></div>
         </div>
+        <div id="v9TransferFields" class="v9-panel" style="display:none">
+          <h3>↔ Own-Account Transfer / Credit Card Payment</h3>
+          <p class="v9-small">A single linked transfer moves funds between your accounts. No Salary, Household Spend or Savings is created. Old Self transfer and Debt repay entries remain unchanged.</p>
+          <div class="form-grid">
+            <div class="form-group"><label>Transfer date *</label><input type="date" id="v9TransferDate"></div>
+            <div class="form-group"><label>From account *</label><select id="v9From"></select></div>
+            <div class="form-group"><label>To account / card *</label><select id="v9To"></select></div>
+            <div class="form-group"><label>Transfer amount (₹) *</label><input type="number" id="v9TransferAmount" min="0.01" step="0.01" placeholder="0.00"></div>
+            <div class="form-group"><label>Reference / note</label><input type="text" id="v9TransferNote" maxlength="200" placeholder="UTR / reason"></div>
+          </div>
+          <p id="v9TransferPreview" class="v9-small"></p><button type="button" class="btn btn-secondary btn-sm" onclick="v10SetMode('Expense')">← Back to Expense Entry</button>
+        </div>
+        <p id="v10ModeNotice" class="v10-hint" aria-live="polite"></p>
         <div class="btn-group">
-          <button type="submit" class="btn btn-primary">+ Add Entry</button>
+          <button type="submit" id="v9EntrySubmit" class="btn btn-primary">+ Add Entry</button>
           <button type="button" class="btn btn-secondary" onclick="clearEntryForm()">Clear Form</button>
         </div>
       </form>
+      <div style="margin-top:13px;border-top:1px solid #dbeafe;padding-top:12px"><b style="font-size:.8rem">⚡ Repeat a recent entry</b><p class="v10-hint">Prefills the form for review; never saves automatically. Adjust the date or amount as needed.</p><div id="v10RecentEntries" class="v10-recent"></div></div>
     </div>
 
     <div class="card" style="padding:12px;">
@@ -453,7 +529,7 @@
         <table>
           <thead>
             <tr><th>Sr.No.</th><th class="sortable" onclick="setSort('date')">Date ⇅</th><th class="sortable" onclick="setSort('month')">Month ⇅</th><th class="sortable" onclick="setSort('type')">Type ⇅</th><th class="sortable" onclick="setSort('category')">Category ⇅</th><th class="sortable" onclick="setSort('subCategory')">Sub-Cat ⇅</th><th class="sortable" onclick="setSort('account')">Account ⇅</th><th class="sortable num" onclick="setSort('amount')">Amount ⇅</th><th class="sortable" onclick="setSort('remarks')">Remarks ⇅</th><th style="min-width:158px;width:180px;">Added By / When</th><th>Action</th></tr>
-            <tr class="filter-row"><th></th><th><input type="text" id="f_date" placeholder="DD-MM" onkeyup="renderEntryTable()"></th><th><input type="text" id="f_month" placeholder="Month" onkeyup="renderEntryTable()"></th><th><select id="f_type" onchange="renderEntryTable()"><option value="">All</option><option value="Expense">Expense</option><option value="Income">Income</option><option value="Debt">Debt</option></select></th><th><input type="text" id="f_category" placeholder="Cat" onkeyup="renderEntryTable()"></th><th><input type="text" id="f_subCategory" placeholder="Sub" onkeyup="renderEntryTable()"></th><th><select id="f_account" onchange="renderEntryTable()"><option value="">All</option><option value="Kotak - Savan">Kotak - Savan</option><option value="BOB - Savan">BOB - Savan</option><option value="ICICI">ICICI</option><option value="Cash">Cash</option><option value="Kotak Rupay">Kotak Rupay</option><option value="Komal Kotak">Komal Kotak</option><option value="HDFC Pixel">HDFC Pixel</option><option value="BOB - Komal">BOB - Komal</option><option value="SBI - Komal">SBI - Komal</option></select></th><th><input type="text" id="f_amount" placeholder="Amt" onkeyup="renderEntryTable()"></th><th><input type="text" id="f_remarks" placeholder="Note" onkeyup="renderEntryTable()"></th><th></th><th></th></tr>
+            <tr class="filter-row"><th></th><th><input type="text" id="f_date" placeholder="DD-MM" onkeyup="renderEntryTable()"></th><th><input type="text" id="f_month" placeholder="Month" onkeyup="renderEntryTable()"></th><th><select id="f_type" onchange="renderEntryTable()"><option value="">All</option><option value="Expense">Expense</option><option value="Income">Income</option><option value="Debt">Debt</option></select></th><th><input type="text" id="f_category" placeholder="Cat" onkeyup="renderEntryTable()"></th><th><input type="text" id="f_subCategory" placeholder="Sub" onkeyup="renderEntryTable()"></th><th><select id="f_account" onchange="renderEntryTable()"><option value="">All</option></select></th><th><input type="text" id="f_amount" placeholder="Amt" onkeyup="renderEntryTable()"></th><th><input type="text" id="f_remarks" placeholder="Note" onkeyup="renderEntryTable()"></th><th></th><th></th></tr>
           </thead>
           <tbody id="tableBody"></tbody>
         </table>
@@ -464,7 +540,7 @@
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <div><h3 style="margin:0;">Manage Accounts</h3><small style="color:var(--muted);">New accounts sync across devices through Firebase.</small></div>
-        <button type="button" class="btn btn-primary" style="flex:none;min-width:0;" onclick="toggleAddAccount()">+ Add New Account</button>
+        <div class="v9-toolbar"><button type="button" class="btn btn-secondary btn-sm" onclick="v9ToggleOrder()">↕ Arrange Tiles</button><button type="button" class="btn btn-primary" style="flex:none;min-width:0;" onclick="toggleAddAccount()">+ Add New Account</button></div>
       </div>
       <form id="addAccountForm" class="account-add-fields">
         <div class="form-grid">
@@ -477,13 +553,27 @@
         <div class="btn-group"><button class="btn btn-success" type="submit">Save Account</button><button class="btn btn-secondary" type="button" onclick="toggleAddAccount(false)">Cancel</button></div>
       </form>
     </div>
+    <div id="v10BalanceSummary" class="v10-summary" aria-live="polite"></div>
+    <div id="v9ArrangePanel" class="v9-panel" style="display:none"><h3>Arrange live balance tiles</h3><p class="v9-small">Drag rows on laptop or use ↑ ↓ on mobile. Order syncs to both devices.</p><div id="v9OrderList"></div></div>
+    <details class="v9-panel"><summary style="cursor:pointer;font-weight:700">📜 Opening Balance Change History</summary><div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>When</th><th>Account</th><th>Old</th><th>New</th><th>By</th></tr></thead><tbody id="v9OpeningHistoryRows"></tbody></table></div></details>
     <div class="grid-2">
-      <div class="card"><h3>Bank & Cash Live Balances</h3><div class="table-wrap"><table><thead><tr><th>Account</th><th class="num">Opening</th><th class="num">Live Balance</th></tr></thead><tbody id="bankBalanceBody"></tbody></table></div></div>
-      <div class="card"><h3>Credit Card Limits & Debt</h3><div class="table-wrap"><table><thead><tr><th>Card</th><th class="num">Limit</th><th class="num">Available</th><th class="num">Current Debt</th></tr></thead><tbody id="ccBalanceBody"></tbody></table></div></div>
+      <div class="card"><h3>Bank & Cash Live Balances</h3><p class="v9-small">Use ⚙️ to correct opening amounts without creating a transaction.</p><div class="table-wrap"><table><thead><tr><th>Account</th><th class="num">Opening</th><th class="num">Live Balance</th></tr></thead><tbody id="bankBalanceBody"></tbody></table></div></div>
+      <div class="card"><h3>Credit Card Limits & Debt</h3><p class="v9-small">Credit limit and opening available balance can also be corrected.</p><div class="table-wrap"><table><thead><tr><th>Card</th><th class="num">Limit</th><th class="num">Available</th><th class="num">Current Debt</th></tr></thead><tbody id="ccBalanceBody"></tbody></table></div></div>
     </div>
     <div class="card" style="margin-top:14px;">
-      <h3>💳 Credit Card Bill Reconciliation</h3>
-      <p class="bill-hint">Add each issued statement (bill amount, statement date and due date). Payments are matched automatically from transactions categorised <b>Debt repay</b>, with the credit card name in <b>Sub-Category</b>. Payments are assigned oldest outstanding bill first. Recording a statement does <b>not</b> create an expense, change your balance or duplicate a repayment.</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><h3 style="margin:0">↔ Transfers & Card Payments</h3><button class="btn-sm btn-secondary" onclick="switchTab('tab-data',document.querySelectorAll('.nav-btn')[0]);document.getElementById('type').value='Transfer';v9UpdateEntryMode()">+ Transfer</button></div>
+      <p class="v9-small">New transfers are stored as single linked operations. Historical transactions remain unchanged; no CSV re-import is needed. Use <b>All Data → Full JSON Backup</b> to back up transfers (legacy CSV exports contain only expense/income/debt rows).</p>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>From</th><th>To</th><th>Kind</th><th class="num">Amount</th><th>Note</th><th>Action</th></tr></thead><tbody id="v9TransferRows"></tbody></table></div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <h3>🔍 Instant Account Balance Verification</h3>
+      <p class="v9-small">Enter the actual balance from your bank app (or available limit for a card). Difference updates immediately — without saving or changing financial records. Saving is optional and records a dated verification snapshot.</p>
+      <div class="form-grid"><div class="form-group"><label>Account</label><select id="v9ReconAccount" onchange="v10UpdateReconDifference()"></select></div><div class="form-group"><label>Actual balance (₹)</label><input id="v9ReconAmount" type="number" step="0.01" placeholder="Enter actual balance" oninput="v10UpdateReconDifference()"></div><div class="form-group"><label>Last checked</label><input id="v9ReconDate" type="date"></div><div class="form-group"><label>&nbsp;</label><button class="btn btn-secondary" type="button" onclick="v9SaveReconciliation()">Save Verification (optional)</button></div></div>
+      <div id="v10ReconLive" class="v10-recon-result" aria-live="polite">Select an account and enter its actual bank balance.</div><details style="margin-top:12px"><summary style="cursor:pointer;font-size:.82rem;font-weight:700;color:#475569">Previous verification snapshots</summary><div id="v9ReconTable" style="margin-top:10px"></div></details>
+    </div>
+    <div class="card" style="display:none;" aria-hidden="true">
+      <h3>💳 Credit Card Bill Reconciliation (archived, no longer shown)</h3>
+      <p class="bill-hint">Add each issued statement (bill amount, statement date and due date). Payments are matched automatically from legacy transactions categorised <b>Debt repay</b> and from new V9 bank-to-card transfers, with the credit card name in <b>Sub-Category</b>. Payments are assigned oldest outstanding bill first. Recording a statement does <b>not</b> create an expense, change your balance or duplicate a repayment.</p>
       <form id="creditBillForm">
         <input type="hidden" id="billEditId">
         <div class="form-grid">
@@ -499,7 +589,7 @@
       <div class="table-wrap"><table><thead><tr><th>Card</th><th>Statement</th><th>Due</th><th class="num">Billed</th><th class="num">Paid (matched)</th><th class="num">Outstanding</th><th>Status</th><th>Action</th></tr></thead><tbody id="billTableBody"></tbody></table></div>
       <p class="bill-hint">Matching includes repayments dated on/after the earliest saved statement for each card; older repayments are ignored. If a payment belongs to an older bill that you have not entered, the calculated amounts may differ from your bank's statement. Always verify against the bank's official bill.</p>
     </div>
-    <p style="font-size:.76rem;color:var(--muted);margin:8px 0 0;">Tap ✏️ beside any account to change its name in every saved transaction, including linked card repayments.</p>
+    <p style="font-size:.76rem;color:var(--muted);margin:8px 0 0;">Use ✏️ to rename an account and ⚙️ to correct its opening amount. Renames also update linked new transfers.</p>
   </div>
 
   <div id="tab-projection" class="tab-content">
@@ -546,7 +636,7 @@
   <div id="tab-official" class="tab-content">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0;">Official Expenses & Claims · V8.6</h3>
+        <h3 style="margin:0;">Official Expenses & Claims · V9</h3>
         <button type="button" class="btn-sm btn-secondary" onclick="resetOfficialFilters()">Reset All</button>
       </div>
       <div class="form-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:12px;">
@@ -583,7 +673,7 @@
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <h3 style="margin:0;">Master Data Archive</h3>
-        <button class="btn btn-success" style="padding:9px 14px;" onclick="downloadXlsx()">⬇ Export CSV</button>
+        <div class="v9-toolbar"><button class="btn btn-secondary" type="button" onclick="v9FullJSONBackup()">⬇ Full JSON Backup</button><button class="btn btn-success" style="padding:9px 14px;" onclick="downloadXlsx()">⬇ Export CSV</button></div>
       </div>
       <div class="form-grid" style="margin-bottom:12px;">
         <div class="form-group"><label>Period Type</label><select id="masterPeriodType" onchange="updateMasterSubFilter()"><option value="all">All Time</option><option value="fy">Financial Year</option><option value="quarter">Quarter</option><option value="month">Monthly</option></select></div>
@@ -620,7 +710,7 @@
         <div class="form-group"><label>Date *</label><input type="date" id="edit_date" required></div>
         <div class="form-group"><label>Month</label><input type="text" id="edit_month" readonly style="background:#f8fafc;"></div>
         <div class="form-group"><label>Type *</label><select id="edit_type" required><option value="Expense">Expense</option><option value="Income">Income</option><option value="Debt">Debt (Card)</option></select></div>
-        <div class="form-group"><label>Account *</label><select id="edit_account" required><option value="Kotak - Savan">Kotak - Savan</option><option value="BOB - Savan">BOB - Savan</option><option value="ICICI">ICICI</option><option value="Cash">Cash</option><option value="Kotak Rupay">Kotak Rupay</option><option value="Komal Kotak">Komal Kotak</option><option value="HDFC Pixel">HDFC Pixel</option><option value="BOB - Komal">BOB - Komal</option><option value="SBI - Komal">SBI - Komal</option></select></div>
+        <div class="form-group"><label>Account *</label><select id="edit_account" required></select></div>
         <div class="form-group"><label>Category *</label><input type="text" id="edit_category" list="catList" required></div>
         <div class="form-group"><label>Sub-Category</label><input type="text" id="edit_subCategory"></div>
         <div class="form-group"><label>Amount (₹) *</label><input type="number" id="edit_amount" step="0.01" inputmode="decimal" required></div>
@@ -768,6 +858,10 @@
     customAccounts.forEach(a=>{if(a.name===oldName)a.name=updated;});
     expenses=normalizeAccountReferences(expenses);
     creditStatements=creditStatements.map(b=>({...b,card:resolvedAccount(b.card)}));
+    v9Transfers=v9Transfers.map(t=>({...t,from:resolvedAccount(t.from),to:resolvedAccount(t.to)}));
+    const newOverrides={};Object.values(v9OpeningOverrides).forEach(v=>{const next={...v,name:resolvedAccount(v.name)};newOverrides[v9StorageKey(next.name)]=next;});v9OpeningOverrides=newOverrides;
+    v9TileOrder=v9TileOrder.map(n=>resolvedAccount(n));
+    const newRecon={};Object.values(v9Recon).forEach(v=>{const next={...v,name:resolvedAccount(v.name)};newRecon[v9StorageKey(next.name)]=next;});v9Recon=newRecon;
     refreshAllAndSync();
   }
   function renameAccountButton(name) {
@@ -794,12 +888,14 @@
     const out = {};
     Object.entries(bankOpenings).forEach(([k,v])=>out[resolvedAccount(k)]=v);
     customAccounts.filter(a => a.type === 'bank').forEach(a => out[a.name] = a.openingBalance);
+    Object.entries(v9OpeningOverrides).forEach(([key,v])=>{if(v&&v.type==='bank'&&Object.hasOwn(out,v.name))out[v.name]=Number(v.openingBalance)});
     return out;
   }
   function allCreditConfigs() {
     const out = {};
     Object.entries(ccConfig).forEach(([k,v])=>out[resolvedAccount(k)]=v);
     customAccounts.filter(a => a.type === 'credit').forEach(a => out[a.name] = {limit:a.limit,openAvail:a.openAvail});
+    Object.entries(v9OpeningOverrides).forEach(([key,v])=>{if(v&&v.type==='credit'&&Object.hasOwn(out,v.name))out[v.name]={limit:Number(v.limit),openAvail:Number(v.openAvail)}});
     return out;
   }
   function allAccountNames() {
@@ -817,6 +913,7 @@
       names.forEach(name => select.add(new Option(name, name)));
       if (names.includes(previous) || (id === 'f_account' && !previous)) select.value = previous;
     });
+    v10ApplyAccountOptions();
   }
   function toggleAddAccount(force) {
     const form = document.getElementById('addAccountForm');
@@ -904,7 +1001,20 @@
     refreshAllAndSync();
   }
 
-  const copyState = () => ({expenses: structuredClone(expenses),projections: structuredClone(projections),customAccounts: structuredClone(customAccounts),accountRenames: structuredClone(accountRenames),creditStatements: structuredClone(creditStatements),historicalTourCosts:structuredClone(historicalTourCosts),claimSubmissions:structuredClone(claimSubmissions),bulkEpoch: cloudBulkEpoch});
+  // V9 metadata is a separate protected part of trackerData: no historical transaction migration.
+  const v9StorageKey = name => encodeURIComponent(String(name||'').trim().toLowerCase()).replace(/\./g,'%2E');
+  const v9ReadLocal=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch(_){return fallback}};
+  let v9OpeningOverrides=v9ReadLocal('v9_opening_overrides',{});
+  let v9OpeningHistory=v9ReadLocal('v9_opening_history',[]);
+  let v9TileOrder=v9ReadLocal('v9_tile_order',[]);
+  let v9Transfers=v9ReadLocal('v9_transfers',[]);
+  let v9Recon=v9ReadLocal('v9_reconciliations',{});
+  function v9SanitizeObject(o){return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}
+  function v9SanitizeTransfers(a){return Array.isArray(a)?a.filter(x=>x&&typeof x.id==='string'&&typeof x.from==='string'&&typeof x.to==='string'&&x.from!==x.to&&Number.isFinite(Number(x.amount))&&Number(x.amount)>0).map(x=>({...x,amount:Math.round(Number(x.amount)*100)/100})):[]}
+  function v9SanitizeOrder(a){return Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string'))]:[]}
+  function v9SanitizeHistory(a){return Array.isArray(a)?a.filter(x=>x&&typeof x==='object').slice(-150):[]}
+  const v9Editable=()=>{if(!cloudReady||localDirty||cloudBusy||!navigator.onLine){alert('Please confirm Online sync is complete before changing account settings or transfers.');return false}return true};
+  const copyState = () => ({expenses: structuredClone(expenses),projections: structuredClone(projections),customAccounts: structuredClone(customAccounts),accountRenames: structuredClone(accountRenames),creditStatements: structuredClone(creditStatements),historicalTourCosts:structuredClone(historicalTourCosts),claimSubmissions:structuredClone(claimSubmissions),v9OpeningOverrides:structuredClone(v9OpeningOverrides),v9OpeningHistory:structuredClone(v9OpeningHistory),v9TileOrder:structuredClone(v9TileOrder),v9Transfers:structuredClone(v9Transfers),v9Recon:structuredClone(v9Recon),bulkEpoch: cloudBulkEpoch});
   function saveLocal() {
     localStorage.setItem('offline_expenses_v2', JSON.stringify(expenses));
     localStorage.setItem('offline_projections', JSON.stringify(projections));
@@ -913,11 +1023,16 @@
     localStorage.setItem('offline_credit_statements_v1', JSON.stringify(creditStatements));
     localStorage.setItem('offline_historical_tour_costs_v1',JSON.stringify(historicalTourCosts));
     localStorage.setItem('offline_claim_submissions_v1',JSON.stringify(claimSubmissions));
+    localStorage.setItem('v9_opening_overrides',JSON.stringify(v9OpeningOverrides));
+    localStorage.setItem('v9_opening_history',JSON.stringify(v9OpeningHistory));
+    localStorage.setItem('v9_tile_order',JSON.stringify(v9TileOrder));
+    localStorage.setItem('v9_transfers',JSON.stringify(v9Transfers));
+    localStorage.setItem('v9_reconciliations',JSON.stringify(v9Recon));
   }
   function normalizeCloud(raw) {
     const d = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
     return {...d, expenses:Array.isArray(d.expenses)?d.expenses:[],
-      projections:Array.isArray(d.projections)?d.projections:[], customAccounts:sanitizeCustomAccounts(d.customAccounts),creditStatements:Array.isArray(d.creditStatements)?d.creditStatements.filter(b=>b&&typeof b==='object'&&typeof b.id==='string'):[],accountRenames:(d.accountRenames && typeof d.accountRenames==='object' && !Array.isArray(d.accountRenames))?d.accountRenames:{},historicalTourCosts:sanitizeHistoricalTourCosts(d.historicalTourCosts),claimSubmissions:sanitizeClaimSubmissions(d.claimSubmissions)};
+      projections:Array.isArray(d.projections)?d.projections:[], customAccounts:sanitizeCustomAccounts(d.customAccounts),creditStatements:Array.isArray(d.creditStatements)?d.creditStatements.filter(b=>b&&typeof b==='object'&&typeof b.id==='string'):[],accountRenames:(d.accountRenames && typeof d.accountRenames==='object' && !Array.isArray(d.accountRenames))?d.accountRenames:{},historicalTourCosts:sanitizeHistoricalTourCosts(d.historicalTourCosts),claimSubmissions:sanitizeClaimSubmissions(d.claimSubmissions),v9OpeningOverrides:v9SanitizeObject(d.v9OpeningOverrides),v9OpeningHistory:v9SanitizeHistory(d.v9OpeningHistory),v9TileOrder:v9SanitizeOrder(d.v9TileOrder),v9Transfers:v9SanitizeTransfers(d.v9Transfers),v9Recon:v9SanitizeObject(d.v9Recon)};
   }
   // Array multiset delta preserves remote additions while supporting local edits/deletes.
   function mergeExpenseLists(baseline, local, remote) {
@@ -982,6 +1097,30 @@
       else mergedMarks[key]=localMarks[key];
     }
     merged.claimSubmissions=sanitizeClaimSubmissions(mergedMarks);
+    // Independent V9 settings use three-way field merges; transfer IDs are stable.
+    function mergeV9Map(field){
+      const b=v9SanitizeObject(base[field]),l=v9SanitizeObject(local[field]),r={...v9SanitizeObject(remote[field])};
+      for(const k of new Set([...Object.keys(b),...Object.keys(l)])){
+        if(JSON.stringify(b[k])===JSON.stringify(l[k]))continue;
+        if(!Object.hasOwn(l,k))delete r[k];else r[k]=l[k];
+      }
+      merged[field]=r;
+    }
+    mergeV9Map('v9OpeningOverrides');mergeV9Map('v9Recon');
+    function mergeV9Records(field){
+      const b=new Map((base[field]||[]).map(x=>[x.id,x]));
+      const l=new Map((local[field]||[]).map(x=>[x.id,x]));
+      const r=new Map((remote[field]||[]).map(x=>[x.id,x]));
+      for(const id of new Set([...b.keys(),...l.keys()])){
+        if(JSON.stringify(b.get(id))===JSON.stringify(l.get(id)))continue;
+        if(!l.has(id))r.delete(id);else r.set(id,l.get(id));
+      }
+      merged[field]=[...r.values()];
+    }
+    mergeV9Records('v9Transfers');mergeV9Records('v9OpeningHistory');
+    merged.v9TileOrder=JSON.stringify(local.v9TileOrder)!==JSON.stringify(base.v9TileOrder||[])?v9SanitizeOrder(local.v9TileOrder):v9SanitizeOrder(remote.v9TileOrder);
+    // Follow renamed accounts in V9 metadata without altering historical amounts.
+    merged.v9Transfers=merged.v9Transfers.map(t=>({...t,from:resolvedAccount(t.from,merged.accountRenames),to:resolvedAccount(t.to,merged.accountRenames)}));
     merged.expenses=normalizeAccountReferences(merged.expenses,merged.accountRenames);
     merged.updatedAt = Date.now();
     return merged;
@@ -997,6 +1136,11 @@
     cloudBulkEpoch=d.bulkEpoch||'';
     historicalTourCosts=sanitizeHistoricalTourCosts(d.historicalTourCosts);
     claimSubmissions=sanitizeClaimSubmissions(d.claimSubmissions);
+    v9OpeningOverrides=v9SanitizeObject(d.v9OpeningOverrides);
+    v9OpeningHistory=v9SanitizeHistory(d.v9OpeningHistory);
+    v9TileOrder=v9SanitizeOrder(d.v9TileOrder);
+    v9Transfers=v9SanitizeTransfers(d.v9Transfers);
+    v9Recon=v9SanitizeObject(d.v9Recon);
     expenses=normalizeAccountReferences(d.expenses,d.accountRenames);projections=d.projections;accountRenames=d.accountRenames;creditStatements=d.creditStatements.map(b=>({...b,card:resolvedAccount(b.card,d.accountRenames)}));customAccounts=sanitizeCustomAccounts(d.customAccounts.map(a=>({...a,name:resolvedAccount(a.name,d.accountRenames)})));
     lastCloudSnapshot = copyState();
     localStorage.setItem(SNAP_KEY,JSON.stringify(lastCloudSnapshot));
@@ -1066,6 +1210,18 @@
               if(!Object.hasOwn(laterMarks,key))delete claimSubmissions[key];
               else claimSubmissions[key]=laterMarks[key];
             }
+            const preserveMap=(field,before,later,current)=>{
+              const next={...current};for(const k of new Set([...Object.keys(before),...Object.keys(later)])){
+                if(JSON.stringify(before[k])===JSON.stringify(later[k]))continue;
+                if(!Object.hasOwn(later,k))delete next[k];else next[k]=later[k];
+              }return next;
+            };
+            v9OpeningOverrides=preserveMap('v9OpeningOverrides',localBeforeWrite.v9OpeningOverrides,laterLocal.v9OpeningOverrides,v9OpeningOverrides);
+            v9Recon=preserveMap('v9Recon',localBeforeWrite.v9Recon,laterLocal.v9Recon,v9Recon);
+            function preserveV9List(field,current){const b=new Map(localBeforeWrite[field].map(x=>[x.id,x])),l=new Map(laterLocal[field].map(x=>[x.id,x])),r=new Map(current.map(x=>[x.id,x]));for(const id of new Set([...b.keys(),...l.keys()])){if(JSON.stringify(b.get(id))===JSON.stringify(l.get(id)))continue;if(!l.has(id))r.delete(id);else r.set(id,l.get(id))}return [...r.values()]}
+            v9Transfers=preserveV9List('v9Transfers',v9Transfers);
+            v9OpeningHistory=preserveV9List('v9OpeningHistory',v9OpeningHistory);
+            if(JSON.stringify(localBeforeWrite.v9TileOrder)!==JSON.stringify(laterLocal.v9TileOrder))v9TileOrder=laterLocal.v9TileOrder;
             expenses=normalizeAccountReferences(expenses);
             localDirty=true;localStorage.setItem(DIRTY_KEY,'1');saveLocal();renderAllNoPush();
             continue;
@@ -1150,6 +1306,14 @@
         ccAvail[sub] += amt;
       }
     });
+    // V9 linked transfers: both account movements apply together, once, in a single cloud record.
+    v9Transfers.forEach(t=>{
+      const value=Number(t.amount)||0,from=resolvedAccount(t.from),to=resolvedAccount(t.to);
+      if(Object.hasOwn(bankTotals,from))bankTotals[from]-=value;
+      else if(Object.hasOwn(ccAvail,from))ccAvail[from]-=value;
+      if(Object.hasOwn(bankTotals,to))bankTotals[to]+=value;
+      else if(Object.hasOwn(ccAvail,to))ccAvail[to]+=value;
+    });
     return { bankTotals, ccAvail };
   }
 
@@ -1199,12 +1363,15 @@
     for(const b of result){if(!byCard.has(b.card))byCard.set(b.card,[]);byCard.get(b.card).push(b);}
     for(const [card,entries] of byCard){
       entries.sort((a,b)=>a.statementDate.localeCompare(b.statementDate)||a.id.localeCompare(b.id));
-      const payments=transactions.filter(e=>
+      const legacy=transactions.filter(e=>
         (e.category||'').trim().toLowerCase()==='debt repay' &&
         resolvedAccount((e.subCategory||'').trim())===card &&
         (e.date||'')>=entries[0].statementDate &&
         (e.type==='Expense'||e.type==='Debt') && Number(e.amount)>0
-      ).sort((a,b)=>a.date.localeCompare(b.date));
+      );
+      const linked=v9Transfers.filter(t=>resolvedAccount(t.to)===card&&
+        Object.hasOwn(allBankOpenings(),resolvedAccount(t.from))&&(t.date||'')>=entries[0].statementDate);
+      const payments=[...legacy,...linked].sort((a,b)=>a.date.localeCompare(b.date));
       for(const payment of payments){
         let remaining=Math.round(Number(payment.amount)*100);
         for(const bill of entries){
@@ -1248,22 +1415,21 @@
     const { bankTotals, ccAvail } = computeBalances();
     const bankConfigs=allBankOpenings(), creditConfigs=allCreditConfigs();
     const strip = document.getElementById('liveBalanceStrip');
-    let stripHtml = '';
-    for (let acc in bankTotals) {
-      const val = '₹' + bankTotals[acc].toLocaleString('en-IN',{maximumFractionDigits:0});
-      stripHtml += tag('div', 'class="mini-card"', tag('small','',acc) + tag('strong','class="text-green"',val));
-    }
-    for (let card in creditConfigs) {
-      const debt = Math.max(0, creditConfigs[card].limit - ccAvail[card]);
-      const val = '₹' + debt.toLocaleString('en-IN',{maximumFractionDigits:0});
-      stripHtml += tag('div', 'class="mini-card"', tag('small','',card + ' (Debt)') + tag('strong','class="text-red"',val));
-    }
-    strip.innerHTML = stripHtml;
+    const tileItems=[...Object.entries(bankTotals).map(([name,value])=>({name,value,debt:false})),
+      ...Object.entries(creditConfigs).map(([name,c])=>({name,value:Math.max(0,c.limit-ccAvail[name]),debt:true}))];
+    const indexOf=n=>{const i=v9TileOrder.indexOf(n);return i<0?10000:i};
+    tileItems.sort((a,b)=>indexOf(a.name)-indexOf(b.name));
+    strip.innerHTML=tileItems.map(x=>tag('div','class="mini-card"',tag('small','',safeHtml(x.name)+(x.debt?' (Debt)':''))+
+      tag('strong','class="'+(x.debt?'text-red':'text-green')+'"',money2(x.value)))).join('');
+    if(document.getElementById('v9ArrangePanel').style.display!=='none')v9RenderOrder();
+    const banksTotal=Object.values(bankTotals).reduce((a,b)=>a+b,0);
+    const debtTotal=Object.entries(creditConfigs).reduce((a,[name,c])=>a+Math.max(0,c.limit-ccAvail[name]),0);
+    document.getElementById('v10BalanceSummary').innerHTML='<div><small>🏦 Bank & Cash Balance</small><strong class="text-green">'+money2(banksTotal)+'</strong></div><div><small>💳 Outstanding Card Debt</small><strong class="text-red">'+money2(debtTotal)+'</strong></div><div><small>💰 Net Liquid Funds</small><strong>'+money2(banksTotal-debtTotal)+'</strong></div>';
 
     let bankRows = '', grandBank = 0;
     for (let acc in bankTotals) {
       grandBank += bankTotals[acc];
-      bankRows += tag('tr', '', tag('td','',safeHtml(acc) + renameAccountButton(acc)) + tag('td','class="num"','₹' + bankConfigs[acc].toFixed(0)) + tag('td','class="num text-green"','₹' + bankTotals[acc].toFixed(2)));
+      bankRows += tag('tr', '', tag('td','',safeHtml(acc) + renameAccountButton(acc) + v9EditAccountButton(acc)) + tag('td','class="num"',money2(bankConfigs[acc])) + tag('td','class="num text-green"','₹' + bankTotals[acc].toFixed(2)));
     }
     bankRows += tag('tr', 'class="grand-total"', tag('td','','Total') + tag('td','','') + tag('td','class="num"','₹' + grandBank.toFixed(2)));
     document.getElementById('bankBalanceBody').innerHTML = bankRows;
@@ -1272,12 +1438,18 @@
     for (let card in creditConfigs) {
       const avail = ccAvail[card];
       const debt = Math.max(0, creditConfigs[card].limit - avail);
-      ccRows += tag('tr', '', tag('td','',safeHtml(card) + renameAccountButton(card)) + tag('td','class="num"','₹' + creditConfigs[card].limit.toFixed(0)) + tag('td','class="num text-green"','₹' + avail.toFixed(0)) + tag('td','class="num text-red"','₹' + debt.toFixed(2)));
+      ccRows += tag('tr', '', tag('td','',safeHtml(card) + renameAccountButton(card) + v9EditAccountButton(card)) + tag('td','class="num"',money2(creditConfigs[card].limit)) + tag('td','class="num text-green"',money2(avail)) + tag('td','class="num text-red"','₹' + debt.toFixed(2)));
     }
     document.getElementById('ccBalanceBody').innerHTML = ccRows;
     renderCreditStatements();
+    v9RenderTransfers();v9RenderReconciliation();v9RenderOpeningHistory();v10UpdateReconDifference();
   }
   const editDateEl = document.getElementById('edit_date');
+  function v10EditAccountFilter(){
+    const mode=document.getElementById('edit_type').value;const sel=document.getElementById('edit_account');const prev=sel.value;const names=mode==='Debt'?Object.keys(allCreditConfigs()):allAccountNames();
+    sel.replaceChildren(...names.map(n=>new Option(n,n)));if(names.includes(prev))sel.value=prev;
+  }
+  document.getElementById('edit_type').addEventListener('change',v10EditAccountFilter);
   const editMonthEl = document.getElementById('edit_month');
   editDateEl.addEventListener('change', () => {
     if (!editDateEl.value) return;
@@ -1293,6 +1465,7 @@
     editDateEl.value = item.date || '';
     editMonthEl.value = item.month || '';
     document.getElementById('edit_type').value = item.type || 'Expense';
+    v10EditAccountFilter();
     document.getElementById('edit_account').value = item.account || 'Kotak - Savan';
     document.getElementById('edit_category').value = item.category || '';
     document.getElementById('edit_subCategory').value = item.subCategory || '';
@@ -1310,6 +1483,8 @@
     const idx = parseInt(document.getElementById('edit_idx').value, 10);
     if (isNaN(idx) || !expenses.at(idx)) return;
     const prev = expenses.at(idx);
+    const editType=document.getElementById('edit_type').value,editAccount=document.getElementById('edit_account').value;
+    if(editType==='Debt'&&!Object.hasOwn(allCreditConfigs(),editAccount)){alert('For Debt (Card), select a credit-card account.');return;}
     expenses[idx] = {
       date: editDateEl.value,
       month: editMonthEl.value,
@@ -2131,12 +2306,236 @@
 
   function renderAllNoPush() {
     saveLocal(); updateAccountDropdowns();
-    renderEntryTable(); renderBalances(); renderProjections(); renderAnalysis(); renderOfficial(); renderMasterTable();
+    renderEntryTable(); renderBalances(); renderProjections(); renderAnalysis(); renderOfficial(); renderMasterTable();v9PopulateSuggestions();v10RenderRecentEntries();
   }
   function refreshAllAndSync() { renderAllNoPush(); pushToCloud(); }
 
+
+  function v10RenderRecentEntries(){
+    const el=document.getElementById('v10RecentEntries');if(!el)return;
+    // Recent rows belong to the logged-in user session; no private values in public HTML.
+    const latest=expenses.map((e,i)=>({e,i})).filter(x=>['Expense','Income','Debt'].includes(x.e.type))
+      .sort((a,b)=>String(b.e.date||'').localeCompare(String(a.e.date||''))||b.i-a.i).slice(0,5);
+    el.innerHTML=latest.map(({e,i})=>'<button type="button" data-idx="'+i+'" onclick="v10RepeatEntry(Number(this.dataset.idx))" title="Prefill this transaction">'+safeHtml(e.category||e.type)+' · '+safeHtml(e.subCategory||e.account||'')+' · '+money2(Number(e.amount)||0)+'</button>').join('') || '<span class="v10-hint">Your recent entries will appear here after sign-in.</span>';
+  }
+  function v10RepeatEntry(index){
+    const e=expenses[index];if(!e)return;
+    v10SetMode(['Expense','Income','Debt'].includes(e.type)?e.type:'Expense');
+    if([...document.getElementById('account').options].some(o=>o.value===e.account))document.getElementById('account').value=e.account;
+    document.getElementById('category').value=e.category||'';
+    document.getElementById('subCategory').value=e.subCategory||'';
+    document.getElementById('amount').value=e.amount||'';
+    document.getElementById('remarks').value=e.remarks||'';
+    v9PopulateSuggestions();
+    document.getElementById('amount').focus();
+  }
+  // V9 UX: suggestions come from existing private transaction history, never fixed lists in public HTML.
+  function v9PopulateSuggestions(){
+    const category=document.getElementById('category').value.trim().toLowerCase();
+    const sub=document.getElementById('subCategory').value.trim().toLowerCase();
+    const all=[...new Set(expenses.map(e=>e.category).filter(Boolean))].sort();
+    const cats=document.getElementById('catList');if(cats)cats.replaceChildren(...all.map(x=>new Option(x,x)));
+    const subs=[...new Set(expenses.filter(e=>String(e.category||'').trim().toLowerCase()===category).map(e=>e.subCategory).filter(Boolean))];
+    const subList=document.getElementById('v9SubList');subList.replaceChildren(...subs.sort().map(x=>new Option(x,x)));
+    const notes=[...new Set(expenses.filter(e=>String(e.category||'').trim().toLowerCase()===category&&(!sub||String(e.subCategory||'').trim().toLowerCase()===sub)).map(e=>e.remarks).filter(Boolean))];
+    document.getElementById('v9RemarksList').replaceChildren(...notes.sort().map(x=>new Option(x,x)));
+  }
+  document.getElementById('category').addEventListener('input',v9PopulateSuggestions);
+  document.getElementById('subCategory').addEventListener('input',v9PopulateSuggestions);
+  // A permanently visible mode bar fixes V9's hidden-select dead end.
+  const v10RecentAccounts = Object.create(null);
+  function v10SetMode(mode){
+    if(!['Expense','Income','Debt','Transfer'].includes(mode))return;
+    const oldMode=document.getElementById('type').value;
+    const oldAccount=document.getElementById('account').value;
+    if(oldAccount)v10RecentAccounts[oldMode]=oldAccount;
+    document.getElementById('type').value=mode;
+    v9UpdateEntryMode();
+  }
+  function v10ApplyAccountOptions(){
+    const select=document.getElementById('account');if(!select)return;
+    const mode=document.getElementById('type').value;
+    const isDebt=mode==='Debt';
+    const eligible=isDebt?Object.keys(allCreditConfigs()):allAccountNames();
+    const prev=select.value;
+    const preference=v10RecentAccounts[mode];
+    select.replaceChildren(...eligible.map(n=>new Option(n,n)));
+    if(eligible.includes(preference))select.value=preference;
+    else if(eligible.includes(prev))select.value=prev;
+    select.disabled=!eligible.length||mode==='Transfer';
+    if(isDebt&&!eligible.length){document.getElementById('v10ModeNotice').textContent='No credit-card accounts configured. Add a credit card in Balances first.';}
+  }
+  function v9UpdateEntryMode(){
+    const mode=document.getElementById('type').value;
+    const transfer=mode==='Transfer';
+    document.querySelector('#expenseForm .form-grid').style.display=transfer?'none':'';
+    document.getElementById('v9TransferFields').style.display=transfer?'block':'none';
+    document.getElementById('v9EntrySubmit').textContent=transfer?'↔ Save Transfer':mode==='Debt'?'💳 Save Card Spend':'+ Add '+mode;
+    ['date','category','amount'].forEach(k=>document.getElementById(k).required=!transfer);
+    document.getElementById('account').required=!transfer;
+    document.getElementById('v9TransferAmount').required=transfer;
+    if(!document.getElementById('v9TransferDate').value)document.getElementById('v9TransferDate').value=dateInput.value;
+    document.getElementById('v9TransferDate').required=transfer;
+    document.querySelectorAll('#v10Modebar .v10-mode').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===mode)));
+    v10ApplyAccountOptions();
+    const notice=document.getElementById('v10ModeNotice');
+    if(notice)notice.textContent=transfer?'One operation changes both account balances. It is not additional income or spending.':mode==='Debt'?'Card spending only: select an existing credit card. For repayment, use Transfer → bank to card.':'Suggestions are based on past transactions. You can always type a new category, sub-category or remark.';
+    if(transfer){v9RefreshTransferAccounts();v9PreviewTransfer();}
+  }
+  document.getElementById('type').addEventListener('change',v9UpdateEntryMode);
+  function v9RefreshTransferAccounts(){
+    const names=[...Object.keys(allBankOpenings()),...Object.keys(allCreditConfigs())];
+    for(const id of ['v9From','v9To','v9ReconAccount']){
+      const el=document.getElementById(id),old=el.value;
+      el.replaceChildren(...names.map(n=>new Option(n,n)));
+      if(names.includes(old))el.value=old;
+    }
+    const to=document.getElementById('v9To');if(to.value===document.getElementById('v9From').value&&names.length>1)to.value=names[1];
+  }
+  function v9PreviewTransfer(){
+    const from=document.getElementById('v9From').value,to=document.getElementById('v9To').value;
+    const amt=Number(document.getElementById('v9TransferAmount').value)||0;
+    const kind=Object.hasOwn(allCreditConfigs(),to)?'Credit-card payment':'Own-account transfer';
+    document.getElementById('v9TransferPreview').textContent=from+' − '+money2(amt)+'  →  '+to+' + '+money2(amt)+' · '+kind+' · Total funds movement ₹0 (debt decreases when paying a card).';
+  }
+  ['v9From','v9To','v9TransferAmount'].forEach(id=>document.getElementById(id).addEventListener('input',v9PreviewTransfer));
+  async function v9FullJSONBackup(){
+    if(!cloudReady||localDirty||cloudBusy||!navigator.onLine){alert('Wait for the cloud to sync before downloading a complete backup.');return}
+    try{
+      const response=await fetch(await authenticatedDatabaseUrl(),{cache:'no-store'});
+      if(!response.ok)throw Error('Firebase returned '+response.status);
+      const raw=await response.json();if(!raw||!Array.isArray(raw.expenses))throw Error('Database response was incomplete');
+      const blob=new Blob([JSON.stringify(raw,null,2)],{type:'application/json'});
+      const link=document.createElement('a');link.href=URL.createObjectURL(blob);
+      link.download='Finance_Full_Backup_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+    }catch(err){alert('Backup could not be downloaded: '+err.message)}
+  }
+  function v9TransferId(){return 'tr_'+(crypto.randomUUID?.()||Date.now()+'_'+Math.random().toString(36).slice(2))}
+  function v9StoreTransfer(){
+    if(!v9Editable())return false;
+    const from=document.getElementById('v9From').value,to=document.getElementById('v9To').value;
+    const amount=Number(document.getElementById('v9TransferAmount').value),accounts=[...Object.keys(allBankOpenings()),...Object.keys(allCreditConfigs())];
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(document.getElementById('v9TransferDate').value)||!accounts.includes(from)||!accounts.includes(to)||from===to||!Number.isFinite(amount)||amount<=0){alert('Choose two different valid accounts and a positive transfer amount.');return false}
+    if(v9Transfers.some(t=>t.date===document.getElementById('v9TransferDate').value&&t.from===from&&t.to===to&&Math.abs(Number(t.amount)-amount)<0.005)&&!confirm('A matching transfer already exists for the same date/accounts/amount. Save another?'))return false;
+    if(!confirm('Move '+money2(amount)+' from '+from+' to '+to+'? Both sides save together.'))return false;
+    v9Transfers.push({id:v9TransferId(),date:document.getElementById('v9TransferDate').value,from,to,amount:Math.round(amount*100)/100,
+      note:document.getElementById('v9TransferNote').value.trim(),createdBy:currentUser,createdAt:getNowTimestamp()});
+    refreshAllAndSync();document.getElementById('v9TransferAmount').value='';document.getElementById('v9TransferNote').value='';return true;
+  }
+  function v9EditTransfer(id){
+    if(!v9Editable())return;
+    const t=v9Transfers.find(x=>x.id===id);if(!t)return;
+    const entered=prompt('New amount for '+t.from+' → '+t.to+' (₹):',String(t.amount));if(entered===null)return;
+    const amount=Number(entered);if(!Number.isFinite(amount)||amount<=0){alert('Invalid amount');return}
+    if(!confirm('Update BOTH sides to '+money2(amount)+'?'))return;
+    t.amount=Math.round(amount*100)/100;t.editedBy=currentUser;t.editedAt=getNowTimestamp();refreshAllAndSync();
+  }
+  function v9DeleteTransfer(id){
+    if(!v9Editable())return;
+    const t=v9Transfers.find(x=>x.id===id);if(!t)return;
+    if(!confirm('Reverse and delete both movements for '+money2(t.amount)+' ('+t.from+' → '+t.to+')?'))return;
+    v9Transfers=v9Transfers.filter(x=>x.id!==id);refreshAllAndSync();
+  }
+  function v9RenderTransfers(){
+    const el=document.getElementById('v9TransferRows');if(!el)return;
+    el.innerHTML=v9Transfers.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).map(t=>
+      tag('tr','',tag('td','',safeHtml(formatDDMMYYYY(t.date)))+tag('td','',safeHtml(t.from))+tag('td','',safeHtml(t.to))+
+      tag('td','',Object.hasOwn(allCreditConfigs(),t.to)?'Card payment':'Transfer')+tag('td','class="num"',money2(t.amount))+
+      tag('td','',safeHtml(t.note||''))+tag('td','',tag('button','class="v9-action" data-id="'+safeHtml(t.id)+'" onclick="v9EditTransfer(this.dataset.id)"','✏️')+
+      tag('button','class="v9-action" data-id="'+safeHtml(t.id)+'" onclick="v9DeleteTransfer(this.dataset.id)"','✕')))).join('') ||
+      tag('tr','',tag('td','colspan="7" style="text-align:center;color:#64748b"','No V9 transfers recorded yet. Existing Self transfer entries are preserved. Transfers are included in full Firebase JSON backup, not the legacy expenses-only CSV.'));
+  }
+  function v9EditAccountButton(name){return '<button type="button" class="v9-action" title="Correct opening values" data-name="'+safeHtml(name)+'" onclick="v9EditOpening(this.dataset.name)">⚙️</button>'}
+  function v9EditOpening(name){
+    if(!v9Editable())return;
+    const banks=allBankOpenings(),cards=allCreditConfigs(),credit=Object.hasOwn(cards,name);
+    if(!credit&&!Object.hasOwn(banks,name))return;
+    const old=credit?cards[name]:{openingBalance:banks[name]};
+    const amountText=prompt(credit?'Opening available limit (₹) for '+name:'Opening balance (₹) for '+name,String(credit?old.openAvail:old.openingBalance));
+    if(amountText===null)return;const entered=Number(amountText);
+    if(!Number.isFinite(entered)||(!credit&&Math.abs(entered)>1e12)||credit&&entered<0){alert('Invalid opening amount.');return;}
+    let updated;
+    if(credit){
+      const limitText=prompt('Credit limit (₹) for '+name,String(old.limit));if(limitText===null)return;
+      const limit=Number(limitText);if(!Number.isFinite(limit)||limit<0||entered>limit){alert('Available limit must be between 0 and credit limit.');return;}
+      updated={name,type:'credit',limit,openAvail:entered};
+    } else updated={name,type:'bank',openingBalance:entered};
+    if(!confirm('Correct OPENING values for '+name+'? No financial transaction will be added. Current balances will recalculate.'))return;
+    v9OpeningOverrides[v9StorageKey(name)]=updated;
+    v9OpeningHistory.push({id:v9TransferId(),name,before:old,after:updated,changedBy:currentUser,changedAt:getNowTimestamp()});
+    refreshAllAndSync();
+  }
+  function v9RenderOpeningHistory(){
+    const el=document.getElementById('v9OpeningHistoryRows');if(!el)return;
+    el.innerHTML=v9OpeningHistory.slice().reverse().map(h=>{
+      const old=h.before?.type==='credit'||h.after?.type==='credit'?(money2(h.before?.openAvail)+' available / '+money2(h.before?.limit)+' limit'):money2(h.before?.openingBalance);
+      const current=h.after?.type==='credit'?(money2(h.after.openAvail)+' available / '+money2(h.after.limit)+' limit'):money2(h.after?.openingBalance);
+      return '<tr><td>'+safeHtml(h.changedAt)+'</td><td>'+safeHtml(h.name)+'</td><td>'+old+'</td><td>'+current+'</td><td>'+safeHtml(h.changedBy)+'</td></tr>';
+    }).join('')||'<tr><td colspan="5">No opening balance corrections yet.</td></tr>';
+  }
+  function v9ToggleOrder(){
+    const el=document.getElementById('v9ArrangePanel');el.style.display=el.style.display==='none'?'block':'none';v9RenderOrder();
+  }
+  function v9RenderOrder(){
+    const names=[...Object.keys(allBankOpenings()),...Object.keys(allCreditConfigs())];
+    const ordered=[...v9TileOrder.filter(x=>names.includes(x)),...names.filter(x=>!v9TileOrder.includes(x))];
+    document.getElementById('v9OrderList').innerHTML=ordered.map((n,i)=>'<div class="v9-order-line" draggable="true" data-idx="'+i+'" ondragstart="v9DragStart(event,'+i+')" ondragover="event.preventDefault()" ondrop="v9Drop(event,'+i+')"><span style="color:#64748b">☷</span><span style="flex:1">'+safeHtml(n)+'</span><button class="v9-action" onclick="v9MoveTile('+i+',-1)">↑</button><button class="v9-action" onclick="v9MoveTile('+i+',1)">↓</button></div>').join('');
+  }
+  let v9Dragged=-1;
+  function v9DragStart(e,i){v9Dragged=i;e.dataTransfer.effectAllowed='move'}
+  function v9Drop(e,i){e.preventDefault();if(v9Dragged<0)return;v9MoveTileTo(v9Dragged,i);v9Dragged=-1}
+  function v9MoveTile(i,delta){v9MoveTileTo(i,i+delta)}
+  function v9MoveTileTo(i,j){
+    if(!v9Editable())return;
+    const names=[...Object.keys(allBankOpenings()),...Object.keys(allCreditConfigs())];
+    const order=[...v9TileOrder.filter(n=>names.includes(n)),...names.filter(n=>!v9TileOrder.includes(n))];
+    if(i<0||j<0||j>=order.length)return;const [name]=order.splice(i,1);order.splice(j,0,name);
+    v9TileOrder=order;refreshAllAndSync();
+  }
+  function v10UpdateReconDifference(){
+    const el=document.getElementById('v10ReconLive');if(!el)return;
+    const name=document.getElementById('v9ReconAccount').value;
+    const inp=document.getElementById('v9ReconAmount');
+    const {bankTotals,ccAvail}=computeBalances();
+    const calc=Object.hasOwn(bankTotals,name)?bankTotals[name]:ccAvail[name];
+    if(!name||!Number.isFinite(calc)||inp.value.trim()===''){
+      el.classList.remove('v10-mismatch');el.textContent='Select an account and enter its actual bank balance to see the difference instantly.';return;
+    }
+    const actual=Number(inp.value);
+    if(!Number.isFinite(actual)) {el.textContent='Enter a valid balance.';return;}
+    const diff=Math.round((actual-calc)*100)/100;
+    const match=Math.abs(diff)<0.005;
+    el.classList.toggle('v10-mismatch',!match);
+    el.innerHTML='<span>Tracker: <b>'+money2(calc)+'</b> &nbsp; | &nbsp; Actual: <b>'+money2(actual)+'</b></span><strong class="'+(match?'text-green':'text-red')+'">'+(match?'✓ Balances match':'Difference: '+(diff>0?'+':'−')+money2(Math.abs(diff)))+'</strong><small>'+(match?'No discrepancy detected.':diff>0?'Actual balance is higher. Check for missing incoming entries or extra recorded spending.':'Actual balance is lower. Check for missing expenses or overstated income.')+'</small>';
+  }
+  function v9SaveReconciliation(){
+    if(!v9Editable())return;
+    const name=document.getElementById('v9ReconAccount').value,raw=document.getElementById('v9ReconAmount').value,actual=Number(raw),date=document.getElementById('v9ReconDate').value;
+    if(!name||raw.trim()===''||!Number.isFinite(actual)||!date){alert('Choose account, actual balance and date.');return}
+    const balances=computeBalances();const calculated=Object.hasOwn(balances.bankTotals,name)?balances.bankTotals[name]:balances.ccAvail[name];
+    if(!Number.isFinite(calculated)){alert('Selected account has no calculated balance.');return;}
+    v9Recon[v9StorageKey(name)]={name,actual,calculated,date,by:currentUser,at:getNowTimestamp()};refreshAllAndSync();
+  }
+  function v9RenderReconciliation(){
+    v9RefreshTransferAccounts();const {bankTotals,ccAvail}=computeBalances();const cards=allCreditConfigs();
+    document.getElementById('v9ReconTable').innerHTML=Object.values(v9Recon).map(v=>{
+      const calculated=Number.isFinite(v.calculated)?v.calculated:(Object.hasOwn(bankTotals,v.name)?bankTotals[v.name]:ccAvail[v.name]);
+      if(!Number.isFinite(calculated))return '';
+      const delta=v.actual-calculated;
+      return '<div class="v9-order-line"><span style="flex:1">'+safeHtml(v.name)+' · '+safeHtml(v.date)+'</span><span>Actual '+money2(v.actual)+' · Tracker '+money2(calculated)+' · <strong class="'+(Math.abs(delta)<.005?'text-green':'text-red')+'">Difference '+money2(delta)+'</strong></span></div>';
+    }).join('')||'<p class="v9-small">No bank reconciliation snapshots saved yet.</p>';
+  }
+
   document.getElementById('expenseForm').addEventListener('submit', function(e) {
     e.preventDefault();
+    if(document.getElementById('type').value==='Transfer'){v9StoreTransfer();return;}
+    const mode=document.getElementById('type').value,chosenAccount=document.getElementById('account').value;
+    if(mode==='Debt'&&!Object.hasOwn(allCreditConfigs(),chosenAccount)){alert('Debt (Card) entries must use a credit-card account.');return;}
+    if(!chosenAccount||!Number.isFinite(Number(document.getElementById('amount').value))||Number(document.getElementById('amount').value)<=0){alert('Choose a valid account and positive amount.');return;}
+    const candidate={date:dateInput.value,type:mode,account:chosenAccount,category:document.getElementById('category').value.trim(),subCategory:document.getElementById('subCategory').value.trim(),amount:Number(document.getElementById('amount').value)};
+    const same=(a,b)=>String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();
+    if(expenses.some(x=>x.date===candidate.date&&x.type===candidate.type&&same(x.account,candidate.account)&&same(x.category,candidate.category)&&same(x.subCategory,candidate.subCategory)&&Math.abs(Number(x.amount)-candidate.amount)<.005)&&!confirm('Possible duplicate transaction: same date, type, account, category, sub-category and amount. Add another anyway?'))return;
+    v10RecentAccounts[mode]=chosenAccount;
     expenses.push({
       date: dateInput.value, month: monthInput.value, type: document.getElementById('type').value,
       category: document.getElementById('category').value.trim(), subCategory: document.getElementById('subCategory').value.trim(),
@@ -2202,7 +2601,8 @@
     reader.readAsText(file);
   }
 
-  setTodayDate(); restoreLoginSetup();
+  setTodayDate(); restoreLoginSetup(); v9UpdateEntryMode();
+  document.getElementById('v9ReconDate').value=dateInput.value;
 </script>
 </body>
 </html>
